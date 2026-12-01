@@ -27,8 +27,8 @@
       <div class="sidebar-bottom">
         <div class="side-label">YOUR MONTH</div>
         <div class="month-mini"><span class="mini-ring"><span>◷</span></span><div><strong id="sidebar-month">This month</strong><small id="sidebar-due">0 bills due</small></div></div>
-        <div class="privacy-note"><span class="lock-icon">⌑</span><span>Profiles and bills stay in this browser.</span></div>
-        <button class="profile" id="manage-accounts" type="button" aria-label="Manage accounts"><span class="avatar account-avatar">P</span><span class="profile-copy"><strong class="account-name">Personal account</strong><small>Local profile</small></span><span class="profile-dots">···</span></button>
+        <div class="privacy-note"><span class="lock-icon">⌑</span><span>Your bills sync across every device you sign in on.</span></div>
+        <button class="profile" id="manage-accounts" type="button" aria-label="Manage accounts"><span class="avatar account-avatar">P</span><span class="profile-copy"><strong class="account-name">Personal account</strong><small>Synced account</small></span><span class="profile-dots">···</span></button>
       </div>
     </aside>
 
@@ -49,7 +49,7 @@
         <article class="panel bills-panel" id="bills"><div class="panel-heading"><div><div class="section-kicker">YOUR COMMITMENTS</div><h2>Upcoming bills</h2></div><a class="view-all" href="#all-bills">View all <span>→</span></a></div>
           <div class="bill-toolbar"><div class="filter-tabs" role="tablist" aria-label="Filter bills"><button class="filter-tab selected" data-filter="all" role="tab" aria-selected="true">All <span id="filter-all-count">0</span></button><button class="filter-tab" data-filter="upcoming" role="tab" aria-selected="false">Upcoming</button><button class="filter-tab" data-filter="paid" role="tab" aria-selected="false">Paid</button></div><label class="search-box"><span>⌕</span><input id="search-bills" type="search" placeholder="Search bills" aria-label="Search bills" /></label></div>
           <div class="bill-list" id="bill-list"></div><div class="empty-state" id="empty-state" hidden><div class="empty-art">▧</div><strong>No bills here yet</strong><p>Add a bill or subscription and it’ll show up here.</p><button class="button secondary" id="empty-add">＋ Add your first bill</button></div>
-          <div class="panel-footer"><span id="bill-list-summary">Showing 0 of 0 bills</span><span class="footer-shield">⌑ Stored securely on this device</span></div>
+          <div class="panel-footer"><span id="bill-list-summary">Showing 0 of 0 bills</span><span class="footer-shield">⌑ Synced to your account</span></div>
         </article>
         <article class="panel calendar-panel"><div class="panel-heading"><div><div class="section-kicker">STAY AHEAD</div><h2>Payment calendar</h2></div><button class="calendar-month" id="calendar-month"></button></div><div class="calendar-week" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div><div class="calendar-days" id="calendar-days" aria-label="Payment calendar"></div><div class="calendar-legend"><span><i class="legend-dot due-dot"></i>Payment due</span><span><i class="legend-dot today-dot"></i>Today</span></div><div class="calendar-upnext"><div class="upnext-title"><strong>Coming up</strong><span id="calendar-upcoming-count">0 payments</span></div><div id="calendar-upcoming-list"></div></div></article>
       </section>

@@ -23,9 +23,25 @@ Deploy this folder to Vercel. Configure these environment variables in the Verce
 
 The `.env.example` file lists the expected variables. Install dependencies with `npm install` and run/deploy the project using Vercel's Node.js functions. Registration and sign-in require the deployed API and a reachable MongoDB instance; opening `index.html` directly will not connect to the cloud database.
 
+## Run on your own network (any device on the same Wi-Fi)
+
+1. Copy `.env.example` to `.env` and fill in `MONGODB_URI` (Atlas) and `SESSION_SECRET`.
+2. Run `npm install` and then `npm run dev` (Node 20.6 or newer).
+3. The terminal prints an address such as `http://192.168.1.20:3000`. Open it on your phone or another computer on the same Wi-Fi and sign in.
+
+Session cookies are marked `Secure` only when the request arrives over HTTPS, so sign-in also works over plain HTTP on a local network. On Vercel the site is always HTTPS and the cookie is `Secure`.
+
+## Troubleshooting sign-in
+
+- **"Could not reach the database"**: in Atlas open Network Access and allow your server. Vercel uses changing IP addresses, so it needs `0.0.0.0/0`, protected by a strong database password. Also check that `MONGODB_URI` is set in the Vercel project (Settings, Environment Variables) and that you redeployed after adding it.
+- **Password has special characters** such as `@`, `:` or `/`: URL-encode it inside `MONGODB_URI` (for example `@` becomes `%40`).
+- **"SESSION_SECRET must contain at least 32 characters"**: set a longer secret.
+- **Password rejected**: passwords must be 12 to 128 characters.
+- **Opening `index.html` by double-click or Live Server** will not work, because the page needs the `/api` backend. Use `npm run dev` or the Vercel deployment.
+
 ## Accounts and data
 
-Create an account once, then sign in with the same email and password on each device. Bills, settings, and webhook subscriptions are scoped to that account. The browser session cookie is HTTP-only, Secure, and SameSite Strict. To sign out, use the profile button in the header or sidebar. There is no password reset flow yet.
+Create an account once, then sign in with the same email and password on each device. Bills, settings, and webhook subscriptions are scoped to that account. The browser session cookie is HTTP-only, SameSite Lax, and Secure whenever the site is served over HTTPS. To sign out, use the profile button in the header or sidebar. There is no password reset flow yet.
 
 The first sign-in on a device migrates bills and settings from the previous local profile into a newly created cloud account if that account has no bills yet. Cloud data is the source of truth after that migration.
 
